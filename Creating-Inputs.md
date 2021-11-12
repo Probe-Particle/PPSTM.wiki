@@ -109,11 +109,10 @@ You will also need __geometry.in__ in the same directory. All of these files are
 
 Note: Under normal conditions, please use PBC calculations, Just adjust the __geometry.in__ with a suitable ''lattice_vector''s (for small molecules ''30.0 30.0 30.0'' box is enough). There is a possibility to run strict cluster calculations, but additional parsing through Mathematica scripts (and some additional outputs) have to be used for creating PP-STM inputs.
 
-== CP2K ==
-[[http://www.cp2k.org/]]
+## [CP2K](http://www.cp2k.org/)
 
-into your input file __YOUR_INPUT_FILE.inp__ into FORCE_EVAL → DFT → PRINT section add:
-
+into your input file `YOUR_INPUT_FILE.inp` into FORCE_EVAL → DFT → PRINT section add:
+```
       &MO ON
         EIGVECS
         CARTESIAN
@@ -122,7 +121,9 @@ into your input file __YOUR_INPUT_FILE.inp__ into FORCE_EVAL → DFT → PRINT s
           QS_SCF 0
         &END EACH
       &END MO
+```
+Examples of input (and output) files can be found in the code in [examples/4N-coronene/CuPc/](https://github.com/Probe-Particle/PPSTM/tree/master/tests/4N-coronene) and [TOAT/](https://github.com/Probe-Particle/PPSTM/tree/master/tests/TOAT) .
 
-Examples of input (and output) files can be found in the code in __examples/__ __4N-coronene/__ __CuPc/__ and __TOAT/__ .
+**Note 1:** Recently small post-processing of the output files could be needed. We tried to repair this, but was not tried for some time. Let us know if you run into problems .
 
-Note: CP2K reading procedure was mainly written by Ole Schütt, those days working at EMPA, Switzerland.
+**Note 2:** CP2K reading procedure was mainly written by Ole Schütt, those days working at EMPA, Switzerland.
