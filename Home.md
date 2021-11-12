@@ -53,6 +53,12 @@ For the runs with flexible tip apexes and for storing in _xsf_ and _npy_ format 
 
 ## Preparing Inputs with DFT codes:
 
+How to create the input files for the **STM** part of the _Probe Particle__ is written [here](https://github.com/Probe-Particle/PPSTM/wiki/Reating-Inputs).
+
+This is also true for calculations with the 'fixed tip'.
+
+For additional pre-calculation for the 'flexible tip' simulation, look ...
+
 ## PPSTM_simple.py
 
 ### Overview:
