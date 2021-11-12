@@ -2,7 +2,11 @@
 
   ![](IMG/PPSTM_logo_50dpi.png)
 
-## Compilation and overview:
+## Overview:
+
+A Python3/C++ software package for simulating couple of **Scanning Tunnelling Microscopy - STM** techniques based on results of electronic-structure computations (**Density Functional Theory - DFT**) using _local basis set_ (_LCAO_). _New users_ should have some experience with **DFT** computations and some overview of STM (e.g. 2nd chapter [here](https://dspace.cuni.cz/bitstream/handle/20.500.11956/94029/IPTX_2013_1_11320_0_423251_0_142561.pdf?sequence=1&isAllowed=y))
+
+## Compilation:
 
 Written in Python 3 (operating language)/C++ (heavy machinery, via C_types) or optionally Python/OpenCL for run on graphics card. The later option works only for one example and is under (sleeping) development.
 
@@ -45,6 +49,8 @@ The structure of the code and how it works is explained mainly in the literature
 - __For simulations of images obtained with flexible tip apexes please read about the Probe Particle Model (PP-AFM), whose calculations are necessary for these types of simulations:__ [[https://github.com/ProkopHapala/ProbeParticleModel/wiki]] and [[https://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model]]
 
 For the runs with flexible tip apexes and for storing in _xsf_ and _npy_ format it is important to have linked PP-AFM code as **PPAFM** symbolic link in your **PPSTM** directory and **pyProbeParticle** , too. You can easily do it by running: _install_PPAFM.sh_ .
+
+## Preparing Inputs with DFT codes:
 
 ## PPSTM_simple.py
 
