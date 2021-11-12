@@ -1,7 +1,9 @@
 # On this page:
-- [Flexible-tip important note](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs)
-- [DFT instructions](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs)
-    - [Fireball](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs)
+- [Flexible-tip important note](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#important-note)
+- [DFT instructions](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#dft-instructions)
+    - [Fireball](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#fireball)
+    - [GPAW](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#gpaw)
+    - [FHI-aims](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#fhi-aims)
 
 # Important note:
 If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the necessary box for the force-field calculations. Don't forget to put the top-most atoms above ''0.0'', but lower part of the box in the _z_ direction.
@@ -101,13 +103,13 @@ See the [CuPc example](https://github.com/ondrejkrejci/PPSTM/blob/master/tests/C
 In the case of hybrid functionals (B3LYP, PBE0, HSE) add also:
 ```
   exx_band_structure_version 1 ## for hybrid functionals only; both options 1 and 2 are working (1 takes more memory) ##
-into your __control.in__ file.
+into your `control.in` file.
 ```
 
-The calculations produces: __KS_eigenvectors.band_1.kpt_1.out__ for spin-restricted calculations or __KS_eigenvectors_dn.band_1.kpt_1.out__ & __KS_eigenvectors_up.band_1.kpt_1.out__ in the case of spin-polarized calculations.
-You will also need __geometry.in__ in the same directory. All of these files are supposed to be easily read by the __PPSTM_simple.py__ script or within __GUI.py__.
+The calculations produces: `KS_eigenvectors.band_1.kpt_1.out` for spin-restricted calculations or `KS_eigenvectors_dn.band_1.kpt_1.out` & `KS_eigenvectors_up.band_1.kpt_1.out` in the case of spin-polarized calculations.
+You will also need `geometry.in` in the same directory. All of these files are supposed to be easily read by the [**PPSTM_simple.py**](https://github.com/Probe-Particle/PPSTM/wiki#ppstm_simplepy) script or within [**GUI.py**](https://github.com/Probe-Particle/PPSTM/wiki#gui-for-ppstm-code).
 
-Note: Under normal conditions, please use PBC calculations, Just adjust the __geometry.in__ with a suitable ''lattice_vector''s (for small molecules ''30.0 30.0 30.0'' box is enough). There is a possibility to run strict cluster calculations, but additional parsing through Mathematica scripts (and some additional outputs) have to be used for creating PP-STM inputs.
+Note: Under normal conditions, please use PBC calculations, Just adjust the `geometry.in` with a suitable ''lattice_vector''s (for small molecules ''30.0 30.0 30.0'' box is enough). There is a possibility to run strict cluster calculations, but additional parsing through Mathematica scripts (and some additional outputs) have to be used for creating PP-STM inputs.
 
 ## [CP2K](http://www.cp2k.org/)
 
