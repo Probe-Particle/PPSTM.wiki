@@ -2,9 +2,12 @@
 
 [Probe Particle STM](https://github.com/Probe-Particle/PPSTM/wiki#probe-particle-scanning-tunnelling-microscopy-ppstm-simulation-package)
 
- - [Compilation and overview](https://github.com/Probe-Particle/PPSTM/wiki#compilation-and-overview)
+ - [Overview](https://github.com/Probe-Particle/PPSTM/wiki#overview)
+ - [Compilation](https://github.com/Probe-Particle/PPSTM/wiki#compilation)
+    - [Software requirements](https://github.com/Probe-Particle/PPSTM/wiki#software-requirements)
  - [Developers](https://github.com/Probe-Particle/PPSTM/wiki#developers)
  - [Literature](https://github.com/Probe-Particle/PPSTM/wiki#literature)
+ - [Preparing-inputs-with-DFT-codes](https://github.com/Probe-Particle/PPSTM/wiki#preparing-inputs-with-dft-codes)
  - [PPSTM_simple.py](https://github.com/Probe-Particle/PPSTM/wiki#ppstm_simplepy)
    - [Overview](https://github.com/Probe-Particle/PPSTM/wiki#overview)
    - [DFT codes inputs](https://github.com/Probe-Particle/PPSTM/wiki#dft-codes-inputs)
