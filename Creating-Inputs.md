@@ -33,7 +33,7 @@ iquench    = -1
 iwrtcdcoefs = -2   ! print the important files
 &END
 ```
-###Kohn-Sham
+### Kohn-Sham
 A __fireball.in__ file for calculations with XC on a grid computations:
 ```
 &OPTION
@@ -88,19 +88,21 @@ calc.write('out_LCAO_'+xc+'.gpw',mode='all')                  # saves the calcul
 ```
 The results of the **GPAW** calculations is stored in binary file `out_LCAO_LDA.gpw`.
 
-
-== FHI-aims ==
-[[http://aimsclub.fhi-berlin.mpg.de/]]
+## [FHI-aims](http://aimsclub.fhi-berlin.mpg.de/)
 
 Works for PBC calculations serial or parallel (mpi.scalapack) version. Ideally with the final geometry run a single point calculation with the following outputs added to your __control.in__:
+```
   output eigenvectors
   output band 0 0 0 0.5 0.5 0.0 2 G K
       KS_method lapack_fast  # for mpi-version (mpi.scalapack): The error message with HDF5 is not true in the aims output; use this keywords instead of recompilation #
-See the [[https://github.com/ondrejkrejci/PPSTM/blob/master/tests/CuPc/control.in|CuPc example]]
+```
+See the [CuPc example](https://github.com/ondrejkrejci/PPSTM/blob/master/tests/CuPc/control.in)
 
 In the case of hybrid functionals (B3LYP, PBE0, HSE) add also:
+```
   exx_band_structure_version 1 ## for hybrid functionals only; both options 1 and 2 are working (1 takes more memory) ##
 into your __control.in__ file.
+```
 
 The calculations produces: __KS_eigenvectors.band_1.kpt_1.out__ for spin-restricted calculations or __KS_eigenvectors_dn.band_1.kpt_1.out__ & __KS_eigenvectors_up.band_1.kpt_1.out__ in the case of spin-polarized calculations.
 You will also need __geometry.in__ in the same directory. All of these files are supposed to be easily read by the __PPSTM_simple.py__ script or within __GUI.py__.
