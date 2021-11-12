@@ -4,7 +4,7 @@
     - [Fireball](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#fireball)
     - [GPAW](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#gpaw)
     - [FHI-aims](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#fhi-aims)
-
+    - [CP2K](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#cp2k)
 # Important note:
 If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the necessary box for the force-field calculations. Don't forget to put the top-most atoms above ''0.0'', but lower part of the box in the _z_ direction.
 
