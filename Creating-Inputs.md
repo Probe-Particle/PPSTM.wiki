@@ -4,18 +4,18 @@
     - [Fireball](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs)
 
 # Important note:
-If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the necessary box for the force-field calculations. Don't forget to put the top-most atoms above ''0.0'', but lower part of the box in the __z__ direction.
+If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the necessary box for the force-field calculations. Don't forget to put the top-most atoms above ''0.0'', but lower part of the box in the _z_ direction.
 
 # DFT instructions:
 At the moment the PP-STM code can read inputs from following DFT codes:
 
 ## [Fireball](https://github.com/fireball-QMD)
 
-Official version of **FireballTG** can write out input files now. The important key-word in the __OUTPUT__ section is `iwrtcdcoefs =  -2`
+Official version of **FireballTG** can write out input files now. The important key-word in the _OUTPUT_ section is `iwrtcdcoefs =  -2`
 
 ### McWEDA:
 Input files can computed with McWEDA functional as well as with computing XC on a grid. Cluster systems as well as systems with Periodic Boundary Conditions (PBC) can be computed.
-A __fireball.in__ file for calculations with McWEDA:
+A `fireball.in` file for calculations with McWEDA:
 ```
 &OPTION
 basisfile =     'answer.bas'
@@ -34,7 +34,7 @@ iwrtcdcoefs = -2   ! print the important files
 &END
 ```
 ### Kohn-Sham
-A __fireball.in__ file for calculations with XC on a grid computations:
+A `fireball.in` file for calculations with XC on a grid computations:
 ```
 &OPTION
 basisfile     = 'answer.bas'
@@ -57,7 +57,7 @@ bmix       = 0.05
 iwrtcdcoefs =  -2
 &END
 ```
-In case of PBC calculations __phik_0001_s.dat__, __phik_0001_py.dat__, ... files are produced by the Fireball. In case of cluster calculations __phik_s.dat__, __phik_py.dat__, ... are outputs of the **Fireball** calculations. They serve as inputs for the PP-STM calculations. Inside they look like:
+In case of PBC calculations `phik_0001_s.dat`, `phik_0001_py.dat`, ... files are produced by the Fireball. In case of cluster calculations `phik_s.dat`, `phik_py.dat`, ... are outputs of the **Fireball** calculations. They serve as inputs for the PP-STM calculations. Inside they look like:
 ```
       38     280     -5.37896401                                                          Number of atoms   Number of states (Molecular orbitals)   The Fermi Level
    -27.58251      -0.00004   0.00000      -0.00006   0.00000       0.00002   0.00000   ...  Eigen-energy of the 1st state  Real & Imaginary part for the LCAO coeficient for 1st state 1st atom for (s, py ... depending on the name of file) etc.
@@ -66,7 +66,7 @@ In case of PBC calculations __phik_0001_s.dat__, __phik_0001_py.dat__, ... files
 ```
 ## [GPAW](http://wiki.fysik.dtu.dk/gpaw/)
 
-Even though the **GPAW** is mainly used for representing the wave-function on a grid it can work in LCAO mode as well. For the purpose of making inputs for the PP-STM calculations the LCAO mode is necessary. Both - default or double-zeta (basis='dzp'; for more information look at the [**GPAW** web page](http://wiki.fysik.dtu.dk/gpaw/) ) - basis sets can be used. The PP-STM code reads the stored __*.gpw__ binary produced by the **GPAW** calculations. Here is an example of some **GPAW** script for the calculations of the input:
+Even though the **GPAW** is mainly used for representing the wave-function on a grid it can work in LCAO mode as well. For the purpose of making inputs for the PP-STM calculations the LCAO mode is necessary. Both - default or double-zeta (basis='dzp'; for more information look at the [**GPAW** web page](http://wiki.fysik.dtu.dk/gpaw/) ) - basis sets can be used. The PP-STM code reads the stored `*.gpw` binary produced by the **GPAW** calculations. Here is an example of some **GPAW** script for the calculations of the input:
 ```
 from ase import *
 from ase.visualize import *
@@ -90,7 +90,7 @@ The results of the **GPAW** calculations is stored in binary file `out_LCAO_LDA.
 
 ## [FHI-aims](http://aimsclub.fhi-berlin.mpg.de/)
 
-Works for PBC calculations serial or parallel (mpi.scalapack) version. Ideally with the final geometry run a single point calculation with the following outputs added to your __control.in__:
+Works for PBC calculations serial or parallel (mpi.scalapack) version. Ideally with the final geometry run a single point calculation with the following outputs added to your `control.in`:
 ```
   output eigenvectors
   output band 0 0 0 0.5 0.5 0.0 2 G K
