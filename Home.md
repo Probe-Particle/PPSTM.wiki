@@ -4,7 +4,7 @@
 
 ## Overview:
 
-A Python3/C++ software package for simulating couple of **Scanning Tunnelling Microscopy - STM** techniques based on results of electronic-structure computations (**Density Functional Theory - DFT**) using _local basis set_ (_LCAO_). _New users_ should have some experience with **DFT** computations and some overview of STM (e.g. 2nd chapter [here](https://dspace.cuni.cz/bitstream/handle/20.500.11956/94029/IPTX_2013_1_11320_0_423251_0_142561.pdf?sequence=1&isAllowed=y))
+A Python3/C++ software package for simulating couple of **Scanning Tunnelling Microscopy - STM** techniques based on results of electronic-structure computations (**Density Functional Theory - DFT**) using _local basis set_ (_LCAO_). _New users_ should have some experience with **DFT** computations and some overview of **STM** (e.g. 2nd chapter [here](https://dspace.cuni.cz/bitstream/handle/20.500.11956/94029/IPTX_2013_1_11320_0_423251_0_142561.pdf?sequence=1&isAllowed=y))
 
 ## Compilation:
 
@@ -21,7 +21,7 @@ Serial or OpenMP parallelisation:
 
 Makefile is in **cpp/** folder.
 
-GUI for more user friendly exeperience:
+GUI for more user friendly experience:
 - In order to run the interface, clone the repository using:
 `> git clone https://github.com/Probe-Particle/PPSTM.git`
 - And follow the instructions from the full descrtipion of [GUI](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code)
@@ -29,6 +29,7 @@ GUI for more user friendly exeperience:
 ### Software requirements
 
 - `Python 3.7` with following packages:`Numpy`, `matplotlib` and `PyQt5`(for GUI)
+- `GCC 9.3` or higher, alternatively `clang 10.0` or higher. BEWARE of problems with **MAC** default _gcc_ compiler - look [here](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users) for possible solutions.
 
 ## Developers:
 
