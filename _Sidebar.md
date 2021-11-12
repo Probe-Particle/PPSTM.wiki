@@ -28,6 +28,10 @@
  - [TODO](https://github.com/Probe-Particle/PPSTM/wiki#todo-)
  - [Contact](https://github.com/Probe-Particle/PPSTM/wiki#contact)
 
+# Other Wiki pages:
+
+- [Creating Inputs](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs)
+
 ## Related codes:
 
 [PP-AFM alias Probe Particle Model](https://github.com/ProkopHapala/ProbeParticleModel/)
