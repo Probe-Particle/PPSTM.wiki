@@ -57,7 +57,7 @@ How to create the input files for the **STM** part of the _Probe Particle_ is wr
 
 This is also true for calculations with the 'fixed tip'.
 
-For additional pre-calculation for the 'flexible tip' simulation, look ...
+For additional pre-calculation for the 'flexible tip' simulation and on the best strategy for the simulations, look [here](https://github.com/Probe-Particle/PPSTM/wiki/Prepare-for-the-flexible-tip-simulations).
 
 ## PPSTM_simple.py
 
