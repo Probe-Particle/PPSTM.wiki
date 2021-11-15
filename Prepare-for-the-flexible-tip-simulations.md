@@ -14,3 +14,4 @@ For the PP-STM calculations the positions of the PP are necessary. You can get t
 ```
 python PATH_TO_YOUR_PROBE_PARTICLE_MODEL/relaxed_scan.py --pos
 ```
+The positions in `PPpos_*.xsf` or `PPpos_*.npy` will then be used (and automatically read) by the [PPSTM_simple.py script](https://github.com/Probe-Particle/PPSTM/wiki#ppstm_simplepy) or the [Graphic User Interface - GUI](https://github.com/Probe-Particle/PPSTM/wiki#gui-for-ppstm-code).
