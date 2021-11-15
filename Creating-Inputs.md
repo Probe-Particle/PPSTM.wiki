@@ -150,3 +150,25 @@ atoms=read('YOUR_INPUT_FILE') # reads the input file and creates the atoms objec
 New_atoms = atoms[np.argsort(-1*atoms.positions[:, 2])] # reorders to New_atoms by /z/ (highest the first) #
 write('YOUR_OUTPUT_FILE',New_atoms) # Writes the re-ordered geometry into a file (xyz/geometry.in/traj ...)#
 ```
+
+## ASE save as _bas_ file:
+
+A script how to change a file, that is [ASE readable](https://wiki.fysik.dtu.dk/ase/ase/io/io.html?highlight=io%20formats) to a [Fireball](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#fireball) _bas_ format.
+
+```
+from ase import *
+from ase.io import *
+import numpy as np
+
+slab = read('YOUR_INPUT_FILE')
+at_nos = slab.get_global_number_of_atoms()
+n_at = slab.get_number_of_atoms()
+
+f=open('input.bas','w')
+print  (n_at, file=f)
+X = np.zeros((n_at,4))
+X[:,0] = at_nos  
+X[:,1:4] = slab.get_positions()
+np.savetxt(f,X,fmt='%02d %10.5f %10.5f %10.5f')
+f.close()
+``` 
