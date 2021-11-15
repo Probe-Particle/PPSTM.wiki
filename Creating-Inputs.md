@@ -6,11 +6,12 @@
     - [CP2K](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#cp2k)
     - [GPAW](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#gpaw)
 - [ASE re-ordering](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#ase-re-ordering)
+
 # Important note:
 If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the necessary box for the force-field calculations. Don't forget to put the top-most atoms above ''0.0'', but lower part of the box in the _z_ direction as well as leave enough place for the vacuum in-between (the periodic images of) slabs, so the electrostatics of the image slab above does not affect the Probe Particle (artificial flexible-tip) relaxation above the calculated structure.
 
 # DFT instructions:
-**For the best efficiency prepare your system with your top-most atoms as first, if possible!** This is the opposite [ASE.build](https://wiki.fysik.dtu.dk/ase/ase/build/build.html?highlight=build#module-ase.build) convention; look [here to change the ASE atoms order]. At the moment the PP-STM code can read inputs from following DFT codes:
+**For the best efficiency prepare your system with your top-most atoms as first, if possible!** This is the opposite [ASE.build](https://wiki.fysik.dtu.dk/ase/ase/build/build.html?highlight=build#module-ase.build) convention; look for [an example python script how to change the ASE atoms order](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#ase-re-ordering). At the moment the PP-STM code can read inputs from following DFT codes:
 
 ## [Fireball](https://github.com/fireball-QMD)
 
