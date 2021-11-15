@@ -73,7 +73,7 @@ All the Voltages are defined with respect to the sample (positive ~ empty states
 
 ### DFT codes inputs:
 
-The script can handle DFT inputs pre-calculated from _Fireball_, _CP2K_, _FHI-AIMS_ and _GPAW_ (in LCAO mode) codes. How to prepare those inputs is explained here: [[https://nanosurf.fzu.cz/wiki/doku.php?id=creating_inputs]] . The script was tested for first three DFT-codes (fell free to test GPAW, but it has known problems for handling _d_ orbitals on the sample and if any Hydrogens are not at the end of contributing atoms).
+The script can handle DFT inputs pre-calculated from _Fireball_, _CP2K_, _FHI-AIMS_ and _GPAW_ (in LCAO mode) codes. How to prepare those inputs is explained [here](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs). The script was tested for first three DFT-codes (fell free to test GPAW, but it has known problems for handling _d_ orbitals on the sample and if any Hydrogens are not at the end of contributing atoms).
 
 For _CP2K_ and _FHI-AIMS_ spin-polarized calculations can be handled as well. You can choose  >> alpha <<  =  >> up <<  spin,  >> beta <<  =  >> down <<  spin or  >> both <<  spins contributing to your current.
 
