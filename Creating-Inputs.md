@@ -9,7 +9,7 @@
 If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the necessary box for the force-field calculations. Don't forget to put the top-most atoms above ''0.0'', but lower part of the box in the _z_ direction as well as leave enough place for the vacuum in-between (the periodic images of) slabs, so the electrostatics of the image slab above does not affect the Probe Particle (artificial flexible-tip) relaxation above the calculated structure.
 
 # DFT instructions:
-At the moment the PP-STM code can read inputs from following DFT codes:
+**For the best efficiency prepare your system with your top-most atoms as first, if possible!** This is the opposite [ASE.build](https://wiki.fysik.dtu.dk/ase/ase/build/build.html?highlight=build#module-ase.build) convention; look [here to change the ASE atoms order]. At the moment the PP-STM code can read inputs from following DFT codes:
 
 ## [Fireball](https://github.com/fireball-QMD)
 
@@ -90,6 +90,8 @@ calc.write('out_LCAO_'+xc+'.gpw',mode='all')                  # saves the calcul
 ```
 The results of the **GPAW** calculations is stored in binary file `out_LCAO_LDA.gpw`.
 
+**Warning:** GPAW has not been used for some time, so please test on some small example. , but it has known problems for handling _d_ orbitals on the sample and if any Hydrogens are not at the end of contributing atoms)
+
 ## [FHI-aims](http://aimsclub.fhi-berlin.mpg.de/)
 
 Works for PBC calculations serial or parallel (mpi.scalapack) version. Ideally with the final geometry run a single point calculation with the following outputs added to your `control.in`:
@@ -129,3 +131,17 @@ Examples of input (and output) files can be found in the code in [examples/4N-co
 **Note 1:** Recently small post-processing of the output files could be needed. We tried to repair this, but was not tried for some time. Let us know if you run into problems .
 
 **Note 2:** CP2K reading procedure was mainly written by Ole Schütt, those days working at EMPA, Switzerland.
+
+**Personal Warning:** CP2K manual is very outdated and really bad/not all explaining on many places. I had went through many instability issues, during my computations. On the other hand, CP2K community is pretty big, so consider to register to [their google group](https://www.google.com/search?client=opera&q=cp2k+google+group&sourceid=opera&ie=UTF-8&oe=UTF-8) to get help (especially with the newer versions).
+
+# ASE re-ordering:
+
+'''
+from ase import atoms
+from ase.io import read, write
+import numpy as np
+atoms=read('YOUR_INPUT_FILE') # reads the input file and creates the atoms object out of it. #
+New_atoms = atoms[np.argsort(-1*atoms.positions[:, 2])] # reorders to New_atoms by /z/ (highest the first) #
+write('YOUR_OUTPUT_FILE',New_atoms) # Writes the re-ordered geometry into a file (xyz/geometry.in/traj ...)#
+
+'''
