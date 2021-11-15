@@ -112,7 +112,7 @@ Examples of input (and output) files can be found in the code in [examples/4N-co
 
 ## [GPAW](http://wiki.fysik.dtu.dk/gpaw/)
 
-Even though the **GPAW** is mainly used for representing the wave-function on a grid it can work in LCAO mode as well. For the purpose of making inputs for the PP-STM calculations the LCAO mode is necessary. Both - default or double-zeta (basis='dzp'; for more information look at the [**GPAW** web page](http://wiki.fysik.dtu.dk/gpaw/) ) - basis sets can be used. The PP-STM code reads the stored `*.gpw` binary produced by the **GPAW** calculations. Here is an example of some **GPAW** script for the calculations of the input:
+Even though the **GPAW** is mainly used for representing the wave-function on a grid it can work in LCAO mode as well. For the purpose of making inputs for the PP-STM calculations the LCAO mode is necessary. Both - default or double-zeta (basis='dzp'; for more information look at the [**GPAW** web page](http://wiki.fysik.dtu.dk/gpaw/) ) - basis sets can be used. The PP-STM code reads the stored `*.gpw` binary produced by the **GPAW** calculations. GPAW is normally operated through python scripts. Here is an example of some **GPAW** script for the calculations of the input:
 ```
 from ase import *
 from ase.visualize import *
@@ -136,7 +136,11 @@ The results of the **GPAW** calculations is stored in binary file `out_LCAO_LDA.
 
 **Warning:** GPAW has not been used for some time, so please test on some small example. Also **beware** the _d_ orbitals do not work properly and Hydrogen atoms has to be put as the last (from the considered layers) in the geometry input, before the electronic structure calculations!
 
-# ASE re-ordering:
+# ASE useful scripts:
+
+## ASE re-ordering:
+
+[ASE](https://wiki.fysik.dtu.dk/ase/index.html) as well as GPAW is a _library_ for python, that can create inputs for geometries for almost all DFT codes (except for Fireball, but _xyz_ to _bas_ is explained bellow). ASE can be operated on a _python command line_ or _python scrips_. Here is an example of a script, that can be used for changing the order of atoms.
 
 ```
 from ase import atoms
