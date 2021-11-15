@@ -2,9 +2,10 @@
 - [Flexible-tip important note](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#important-note)
 - [DFT instructions](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#dft-instructions)
     - [Fireball](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#fireball)
-    - [GPAW](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#gpaw)
     - [FHI-aims](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#fhi-aims)
     - [CP2K](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#cp2k)
+    - [GPAW](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#gpaw)
+- [ASE re-ordering](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#ase-re-ordering)
 # Important note:
 If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the necessary box for the force-field calculations. Don't forget to put the top-most atoms above ''0.0'', but lower part of the box in the _z_ direction as well as leave enough place for the vacuum in-between (the periodic images of) slabs, so the electrostatics of the image slab above does not affect the Probe Particle (artificial flexible-tip) relaxation above the calculated structure.
 
@@ -66,6 +67,48 @@ In case of PBC calculations `phik_0001_s.dat`, `phik_0001_py.dat`, ... files are
    -27.58139       0.02716   0.00000       0.04766   0.00000       0.00660   0.00000   ...  eigen-energy of the 2nd state  Real & Imaginary part for the LCAO coeficient for 2nd state 1st atom for (s, py ... depending on the name of file) etc.
    ... 
 ```
+## [FHI-aims](http://aimsclub.fhi-berlin.mpg.de/)
+
+Works for PBC calculations serial or parallel (mpi.scalapack) version. Ideally with the final geometry run a single point calculation with the following outputs added to your `control.in`:
+```
+  output eigenvectors
+  output band 0 0 0 0.5 0.5 0.0 2 G K
+      KS_method lapack_fast  # for mpi-version (mpi.scalapack): The error message with HDF5 is not true in the aims output; use this keywords instead of recompilation #
+```
+See the [CuPc example](https://github.com/ondrejkrejci/PPSTM/blob/master/tests/CuPc/control.in)
+
+In the case of hybrid functionals (B3LYP, PBE0, HSE) add also:
+```
+  exx_band_structure_version 1 ## for hybrid functionals only; both options 1 and 2 are working (1 takes more memory) ##
+into your `control.in` file.
+```
+
+The calculations produces: `KS_eigenvectors.band_1.kpt_1.out` for spin-restricted calculations or `KS_eigenvectors_dn.band_1.kpt_1.out` & `KS_eigenvectors_up.band_1.kpt_1.out` in the case of spin-polarized calculations.
+You will also need `geometry.in` in the same directory. All of these files are supposed to be easily read by the [**PPSTM_simple.py**](https://github.com/Probe-Particle/PPSTM/wiki#ppstm_simplepy) script or within [**GUI.py**](https://github.com/Probe-Particle/PPSTM/wiki#gui-for-ppstm-code).
+
+**Note:** Under normal conditions, please use PBC calculations, Just adjust the `geometry.in` with a suitable ''lattice_vector''s (for small molecules ''30.0 30.0 30.0'' box is enough). There is a possibility to run strict cluster calculations, but additional parsing through Mathematica scripts (and some additional outputs) have to be used for creating PP-STM inputs.
+
+## [CP2K](http://www.cp2k.org/)
+
+into your input file `YOUR_INPUT_FILE.inp` into FORCE_EVAL → DFT → PRINT section add:
+```
+      &MO ON
+        EIGVECS
+        CARTESIAN
+        FILENAME cartesian-mos
+        &EACH
+          QS_SCF 0
+        &END EACH
+      &END MO
+```
+Examples of input (and output) files can be found in the code in [examples/4N-coronene/CuPc/](https://github.com/Probe-Particle/PPSTM/tree/master/tests/4N-coronene) and [TOAT/](https://github.com/Probe-Particle/PPSTM/tree/master/tests/TOAT) .
+
+**Note 1:** Recently small post-processing of the output files could be needed. We tried to repair this, but was not tried for some time. Let us know if you run into problems .
+
+**Note 2:** CP2K reading procedure was mainly written by Ole Schütt, those days working at EMPA, Switzerland.
+
+**Personal Warning:** CP2K manual is very outdated and really bad/not all explaining on many places. I had went through many instability issues, during my computations. On the other hand, CP2K community is pretty big, so consider to register to [their google group](https://www.google.com/search?client=opera&q=cp2k+google+group&sourceid=opera&ie=UTF-8&oe=UTF-8) to get help (especially with the newer versions).
+
 ## [GPAW](http://wiki.fysik.dtu.dk/gpaw/)
 
 Even though the **GPAW** is mainly used for representing the wave-function on a grid it can work in LCAO mode as well. For the purpose of making inputs for the PP-STM calculations the LCAO mode is necessary. Both - default or double-zeta (basis='dzp'; for more information look at the [**GPAW** web page](http://wiki.fysik.dtu.dk/gpaw/) ) - basis sets can be used. The PP-STM code reads the stored `*.gpw` binary produced by the **GPAW** calculations. Here is an example of some **GPAW** script for the calculations of the input:
@@ -90,58 +133,15 @@ calc.write('out_LCAO_'+xc+'.gpw',mode='all')                  # saves the calcul
 ```
 The results of the **GPAW** calculations is stored in binary file `out_LCAO_LDA.gpw`.
 
-**Warning:** GPAW has not been used for some time, so please test on some small example. , but it has known problems for handling _d_ orbitals on the sample and if any Hydrogens are not at the end of contributing atoms)
-
-## [FHI-aims](http://aimsclub.fhi-berlin.mpg.de/)
-
-Works for PBC calculations serial or parallel (mpi.scalapack) version. Ideally with the final geometry run a single point calculation with the following outputs added to your `control.in`:
-```
-  output eigenvectors
-  output band 0 0 0 0.5 0.5 0.0 2 G K
-      KS_method lapack_fast  # for mpi-version (mpi.scalapack): The error message with HDF5 is not true in the aims output; use this keywords instead of recompilation #
-```
-See the [CuPc example](https://github.com/ondrejkrejci/PPSTM/blob/master/tests/CuPc/control.in)
-
-In the case of hybrid functionals (B3LYP, PBE0, HSE) add also:
-```
-  exx_band_structure_version 1 ## for hybrid functionals only; both options 1 and 2 are working (1 takes more memory) ##
-into your `control.in` file.
-```
-
-The calculations produces: `KS_eigenvectors.band_1.kpt_1.out` for spin-restricted calculations or `KS_eigenvectors_dn.band_1.kpt_1.out` & `KS_eigenvectors_up.band_1.kpt_1.out` in the case of spin-polarized calculations.
-You will also need `geometry.in` in the same directory. All of these files are supposed to be easily read by the [**PPSTM_simple.py**](https://github.com/Probe-Particle/PPSTM/wiki#ppstm_simplepy) script or within [**GUI.py**](https://github.com/Probe-Particle/PPSTM/wiki#gui-for-ppstm-code).
-
-Note: Under normal conditions, please use PBC calculations, Just adjust the `geometry.in` with a suitable ''lattice_vector''s (for small molecules ''30.0 30.0 30.0'' box is enough). There is a possibility to run strict cluster calculations, but additional parsing through Mathematica scripts (and some additional outputs) have to be used for creating PP-STM inputs.
-
-## [CP2K](http://www.cp2k.org/)
-
-into your input file `YOUR_INPUT_FILE.inp` into FORCE_EVAL → DFT → PRINT section add:
-```
-      &MO ON
-        EIGVECS
-        CARTESIAN
-        FILENAME cartesian-mos
-        &EACH
-          QS_SCF 0
-        &END EACH
-      &END MO
-```
-Examples of input (and output) files can be found in the code in [examples/4N-coronene/CuPc/](https://github.com/Probe-Particle/PPSTM/tree/master/tests/4N-coronene) and [TOAT/](https://github.com/Probe-Particle/PPSTM/tree/master/tests/TOAT) .
-
-**Note 1:** Recently small post-processing of the output files could be needed. We tried to repair this, but was not tried for some time. Let us know if you run into problems .
-
-**Note 2:** CP2K reading procedure was mainly written by Ole Schütt, those days working at EMPA, Switzerland.
-
-**Personal Warning:** CP2K manual is very outdated and really bad/not all explaining on many places. I had went through many instability issues, during my computations. On the other hand, CP2K community is pretty big, so consider to register to [their google group](https://www.google.com/search?client=opera&q=cp2k+google+group&sourceid=opera&ie=UTF-8&oe=UTF-8) to get help (especially with the newer versions).
+**Warning:** GPAW has not been used for some time, so please test on some small example. Also **beware** the _d_ orbitals do not work properly and Hydrogen atoms has to be put as the last (from the considered layers) in the geometry input, before the electronic structure calculations!
 
 # ASE re-ordering:
 
-'''
+```
 from ase import atoms
 from ase.io import read, write
 import numpy as np
 atoms=read('YOUR_INPUT_FILE') # reads the input file and creates the atoms object out of it. #
 New_atoms = atoms[np.argsort(-1*atoms.positions[:, 2])] # reorders to New_atoms by /z/ (highest the first) #
 write('YOUR_OUTPUT_FILE',New_atoms) # Writes the re-ordered geometry into a file (xyz/geometry.in/traj ...)#
-
-'''
+```
