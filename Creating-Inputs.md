@@ -7,7 +7,7 @@
     - [GPAW](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#gpaw)
 - [ASE useful script](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#ase-useful-scripts)
     - [ASE re-ordering](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#ase-re-ordering)
-    - [ASE save as _bas_ file](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#)
+    - [ASE save as _bas_ file](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#ase-save-as-bas-file)
 
 # Important note:
 If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the necessary box for the force-field calculations. Don't forget to put the top-most atoms above ''0.0'', but lower part of the box in the _z_ direction as well as leave enough place for the vacuum in-between (the periodic images of) slabs, so the electrostatics of the image slab above does not affect the Probe Particle (artificial flexible-tip) relaxation above the calculated structure.
@@ -17,7 +17,7 @@ If you work with the **flexible-tip**=**PP-AFM** adjust the geometry into the ne
 
 ## [Fireball](https://github.com/fireball-QMD)
 
-Official version of **FireballTG** can write out input files now. The important key-word in the _OUTPUT_ section is `iwrtcdcoefs =  -2`
+Official version of **FireballTG** can write out input files now. The important key-word in the _OUTPUT_ section is `iwrtcdcoefs =  -2`. How to convert the ASE format/input files into the geometry _bas_ input file is shown [here](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#ase-save-as-bas-file). 
 
 ### McWEDA:
 Input files can computed with McWEDA functional as well as with computing XC on a grid. Cluster systems as well as systems with Periodic Boundary Conditions (PBC) can be computed.
