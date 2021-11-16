@@ -1,10 +1,10 @@
 # Flexible Tip Simulations
 
-The simulations with the _Flexible Tip_ are directly depending on the [PP-AFM simulation](https://github.com/ProkopHapala/ProbeParticleModel/) code (to be updated to new repository):  
+The simulations with the _Flexible Tip_ are directly depending on the [PP-AFM simulation](https://github.com/ProkopHapala/ProbeParticleModel/) code (to be updated to new repository). 
 
 ## Running PP-AFM:
 
-Generating force-fields and running AFM scans in PP-STM do not differ from those showed at [here](http://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model) (to be changed later). The creation of DFT input files for the PP-AFM pre-calcultions is described at [here](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs). (From a GPAW DFT code there is now way, how to get a hartree potential at the moment.) But the Lennard-Jones force field can still be created from an `*.xyz` or `*.in` file with geometry of the sample's system.
+Generating force-fields and running AFM scans in PP-STM do not differ from those showed at [here](http://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model) (to be changed later). The creation of DFT input files for the PP-AFM pre-calcultions is described at [here](https://nanosurf.fzu.cz/wiki/doku.php?id=dft_inputs) (to be changed later). (From a GPAW DFT code there is now way, how to get a hartree potential at the moment.) But the Lennard-Jones force field can still be created from an `*.xyz` or `*.in` file with geometry of the sample's system.
 
 Since the **PP-STM** calculations takes much longer, than the **PPAFM**, the proposed strategy for the PP-STM is following:
 
