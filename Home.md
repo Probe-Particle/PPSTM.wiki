@@ -53,6 +53,8 @@ For the runs with flexible tip apexes and for storing in _xsf_ and _npy_ format 
 
 ## Preparing Inputs with DFT codes:
 
+**Suggestion:** It is better to run a geometry optimisation in a first run and then create the inputs for STM calculations, and possibly AFM pre-calculation, in a separate single-point calculation using the optimised geometry.
+
 How to create the input files for the **STM** part of the _Probe Particle_ is written [here](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs). You can also look to the [ASE useful scripts](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs#ase-useful-scripts) for writing/creation the input geometry files.
 
 This is also true for calculations with the 'fixed tip'.
