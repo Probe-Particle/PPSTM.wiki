@@ -15,6 +15,36 @@
  - [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Tests#parameters-for-didv-simulations)
  - [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Tests#output-of-the-test-1)
 
+# 4N-coronene
+
+## Theoretical molecule
+
+Theoretical prediction for Coronene molecule modified with with four nitrogen atoms (here called as 4n-coronene). The files containing information about its geometry, how it was calculated and how the LCAO coefficients were taken are in the folder [_tests/4N-coronene_](). Her you can see the geometry of the molecule:
+
+ ![](IMG/4n-coronene.png)
+
+### LDA predicted HOMO for this molecule:
+
+ ![](IMG/4n-corornene_homo.png)
+
+### LDA predicted LUMO for this molecule:
+
+ ![](IMG/4n-coronene_lumo.png)
+
+## Example test outputs
+
+Example of scans over this molecule, with different probing orbitals and different scanning modes (AFM, STM, dI/dV ... ).
+
+### Scans at the energy of HOMO:
+
+ ![](IMG/homo_energy_far.png)
+ ![](IMG/homo_energy_close.png)
+
+### Scans at the energy of LUMO:
+
+ ![](IMG/lumo_energy_far.png)
+ ![](IMG/lumo_energy_close.png)
+
 # Si_7x7
 
 ## Si (111) 7×7 model
