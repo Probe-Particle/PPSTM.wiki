@@ -170,7 +170,7 @@ Give requiered input parameters. All the fields in this section are necessary.
 
   - `spin` ~ none for spin-polarized calculations; up, down or both for spin-polarized calculations
 
-  - `pbc` ~ Affects only calculations of L-J poetential. The code is always periodic from the nature of its design: PBC False means nPBC 0 0 0 ; PBC True means read nPBC parameter
+  - `pbc` ~ Affects boundary condition. The code is non-periodic from the nature of its design: PBC False means `nPBC 0 0 0`; PBC True means read nPBC parameter
 
   - `lvs` ~ 2D lattice vectors, works as 2D array or a file e.g. _input.lvs_
 
