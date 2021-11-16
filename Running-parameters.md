@@ -36,7 +36,7 @@
 
 **`dIdV_tilt( V, WF, eta ,eig, R, R0, Rat, coes, orbs='sp', pz=0.0, pxy =0.0, dz2=0.0, dxyz=0.0, len_R=4.0, al=1.0)`**
 
-# **V-coes**: no change
+**Note:**  every parameter: **V-coes** no change as [above](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#didv-no-tilting-of-orbitals)
 
 **orbs='sp'** # only 'sp' works here
 
@@ -56,9 +56,9 @@
 
 **`STM( V, nV, WF, eta ,eig, R, Rat, coes, orbs='sp', s=0.0, px =0.0, py=0.0, pz=0.0, dxz=0.0, dyz=0.0, dz2=0.0, WF_decay=1.0)`**
 
-**note:** _RATHER USE [MSTM]() INSTEAD - it calculates all the dI/dV and STM images from 0 to given Voltage for the same computational cost._ 
+**note:** _RATHER USE [MSTM](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#mstm-no-tilting-of-orbitals) INSTEAD - it calculates all the dI/dV and STM images from 0 to given Voltage for the same computational cost._ 
 
-**note:** everything the same as dI/dV except for:
+**note:** everything the same as [dI/dV](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#didv-no-tilting-of-orbitals) except for:
 
 **nV** # number of dI/dV steps - should be approx. V/eta +1 ; STM is rectangular integrated from the dI/dV; 
 
@@ -68,7 +68,7 @@
 
 **`MSTM( Vmin, Vmax, dV, WF, eta ,eig, R, Rat, coes, orbs='sp', s=1.0, px =0.0, py=0.0, pz=0.0, dxy=0.0, dxz=0.0, dyz=0.0, dz2=0.0, WF_decay=1.0)`***:
 
-**note:** everything the same in [_dI/dV_](), except for:
+**note:** everything the same in [_dI/dV_](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#didv-no-tilting-of-orbitals), except for:
 
 **Vmin** # minimal voltage from which the STM scan over all voltages is integrated. Maximally 0: `Vmin = Vmin if Vmin <= 0.0 else 0.0;`
 
