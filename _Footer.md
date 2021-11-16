@@ -9,3 +9,5 @@
 [Prepare for Flexible Tip Simulations](https://github.com/Probe-Particle/PPSTM/wiki/Prepare-for-the-flexible-tip-simulations)
 
 [Reading parameters](https://github.com/Probe-Particle/PPSTM/wiki/Reading-parameters)
+
+[Running parameters](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters)
