@@ -43,13 +43,10 @@ The structure of the code and how it works is explained mainly in the literature
 
 - __Main principle of **IETS** calculations and usage of **d**-sample orbitals:__ Bruno de la Torre, Martin Švec, Giuseppe Foti, Ondřej Krejčí, Prokop Hapala, Aran Garcia-Lekue, Thomas Frederiksen, Radek Zbořil, Andres Arnau, Héctor Vázquez, and Pavel Jelínek, Submolecular Resolution by Variation of the Inelastic Electron Tunneling Spectroscopy Amplitude and its Relation to the AFM/STM Signal, Phys. Rev. Lett. 119, 166001 – Published 16 October 2017 [[https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001]]
 
-- __More detailed description in a thesis of Ondřej Krejčí: DFT simulations of interaction of organic molecules with oriented surfaces , chapters 4 and 8. They also contain the original papers:__ [[https://dspace.cuni.cz/bitstream/handle/20.500.11956/94029/IPTX_2013_1_11320_0_423251_0_142561.pdf?sequence=1&isAllowed=y]]
+- __More detailed description in a thesis of [Ondřej Krejčí: DFT simulations of interaction of organic molecules with oriented surfaces , chapters 4 and 8.](https://dspace.cuni.cz/bitstream/handle/20.500.11956/94029/IPTX_2013_1_11320_0_423251_0_142561.pdf?sequence=1&isAllowed=y) They also contain the original papers above 
 
-- __WIKI pages of the NANOSURF group (IOP ASCR) containing examples, tests and description of the (input) files and some procedures:__ [[https://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_stm]]
+- __For simulations of images obtained with flexible tip apexes please read about the Probe Particle Model (PP-AFM), whose calculations are necessary for these types of simulations:__ [[https://github.com/ProkopHapala/ProbeParticleModel/wiki]] and [[https://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model]] (To be updated later)
 
-- __For simulations of images obtained with flexible tip apexes please read about the Probe Particle Model (PP-AFM), whose calculations are necessary for these types of simulations:__ [[https://github.com/ProkopHapala/ProbeParticleModel/wiki]] and [[https://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model]]
-
-For the runs with flexible tip apexes and for storing in _xsf_ and _npy_ format it is important to have linked PP-AFM code as **PPAFM** symbolic link in your **PPSTM** directory and **pyProbeParticle** , too. You can easily do it by running: _install_PPAFM.sh_ .
 
 ## Preparing Inputs with DFT codes:
 
@@ -59,7 +56,9 @@ How to create the input files for the **STM** part of the _Probe Particle_ is wr
 
 This is also true for calculations with the 'fixed tip'.
 
-For additional pre-calculation for the 'flexible tip' simulation and on the best strategy for the simulations, look [here](https://github.com/Probe-Particle/PPSTM/wiki/Prepare-for-the-flexible-tip-simulations). There is also a need to download and link the **PP-AFM code**, that can be simply done by running `./install_PPAFM.sh` in the _root_ directory of **PP-STM**.
+For the runs with 'flexible tip apices' and for storing in _xsf_ and _npy_ format it is important to have linked PP-AFM code as **PPAFM** symbolic link in your **PPSTM** directory and **pyProbeParticle** , too. You can easily do it by running: _install_PPAFM.sh_ .
+
+For additional pre-calculation for the 'flexible tip' simulation and on the best strategy for the simulations, look [here](https://github.com/Probe-Particle/PPSTM/wiki/Prepare-for-the-flexible-tip-simulations).
 
 ## PPSTM_simple.py
 
@@ -125,7 +124,7 @@ _s_ tip-atom orbital works almost as _Tersoff-Hamann_ theory (PRL 50, 1998 (1983
 
 We do not calculate the current for any DFT calculated tip-model. We rather opt for calculations with different tip-atom orbitals and comparison with experiment. For calculations with CO-tip which can be anything between _s_ and _pxy_ tip-atom orbital, depending on sample-bias, tip-base element and structure (from PRL 107, 086101 (2011) -- 50/50 _s/pxy_ -- to PRB 95, 045407 (2017) -- 100% _pxy_ tip) you can try some options like `'spxy'` (50/50), `'CO'` (13/87 -- PRL 119, 166001 (2017) ), `'10spxy'` (10/90), `'5spxy'` (5/95), __but__ better is to calculate _s_ and _pxy_ in two separated runs and save it as __npy__ or __xsf__. Then you can use __SUM_Orb_Contrib.py__ script to print you any configurations between _s_ and _pxy_ tip-atom orbitals. This is possible, since contributions from different tip-atom orbitals can be simply summed-up. 
 
-All the `'fixed'` scans are _constant-height_ scans. Those should be done ~ 4 - 6 Å above the highest atom of the sample. To run a single-height scan use: [zmin, zmax>zmax+dz, dz]. For the _constant-current_ scans there is no inner procedure. You can try to run scan for at least 2 Å heights with dz between 0.1 and 0.2, save it as __xsf__ and plot it in VESTA ([[http://jp-minerals.org/vesta/en/]]) or some similar software. __But__ before you do this try to run a single _constant-height_ scan if your simulations are similar to the experiment. Unless there is some crazy behavior with contrast reverse depending on height, there is no probable way that _constant-current_ simulation would differ a lot from the _constant-height_ one. Also, since __I__ or __dIdV__ ~ _Exp(-beta z)_ you can try to plot the images in a log-scale (Not programmed in __PPSTM_simple.py__, you can use WSXM for that) to emulate the _constant-current_ scan. 
+All the `'fixed'` scans are _constant-height_ scans. Those should be done ~ 4 - 6 Å above the highest atom of the sample. To run a single-height scan use: [zmin, zmax>zmax+dz, dz]. For the _constant-current_ scans there is no inner procedure. You can try to run scan for at least 2 Å heights with dz between 0.1 and 0.2, save it as __xsf__ and plot it in [VESTA](http://jp-minerals.org/vesta/en/) or some similar software. __But__ before you do this try to run a single _constant-height_ scan if your simulations are similar to the experiment. Unless there is some crazy behavior with contrast reverse depending on height, there is no probable way that _constant-current_ simulation would differ a lot from the _constant-height_ one. Also, since __I__ or __dIdV__ ~ _Exp(-beta z)_ you can try to plot the images in a log-scale (Not programmed in __PPSTM_simple.py__, you can use WSXM for that) to emulate the _constant-current_ scan. 
 
 ### Atoms model plotting:
 
