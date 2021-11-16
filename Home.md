@@ -104,7 +104,7 @@ Orbitals of the sample are not directly connected with used _LCAO basis-set_ of 
 
 _cut_atoms_ option can be use for (considerably) speeding up the calculations (,especially for thick slabs and high _pbc_ options). In most cases you can cut-out all the atoms that are 3 Å bellow the top-most (current-important) atom. (By current important, we mean anything that has considerable states on it. I.e. Hydrogens on the flat organic structures has probably much lower contributions than C atoms, then the C atoms counts). Or sometimes hydrocarbons on silicon can has much lower contributions than Si adatoms, then the Si adatoms counts.)
 
-If you have high-electro negativity differences in between atoms contributing to the current __always__ check Hartree potential above these atoms. If big changes of the potential above your top-most atoms appear, try to estimate _lower_atoms_ and_lower_coefs_ (rescaling for highly electro-negative atoms). E.g. for O in carbonyl group of TOAT molecule, the oxygens the _lower_coefs_ were set to _0.5_ ( PRB 95, 045407 (2017) ).
+If you have high-electro negativity differences in between atoms contributing to the current __always__ check Hartree potential above these atoms. If big changes of the potential above your top-most atoms appear, try to estimate _lower_atoms_ and_lower_coefs_ (rescaling for highly electro-negative atoms). E.g. for O in carbonyl group of TOAT molecule, the oxygens the _lower_coefs_ were set to _0.5_ ( [PRB 95, 045407 (2017)](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.95.045407) ).
 
 ### Outputs:
 
@@ -120,9 +120,9 @@ Outputs can be for different heights, voltages, scanning techniques (STM or dIdV
 
 Tip-atom orbitals are: _s_, _px_ and _py_, _pz_, _dz2_, _dxz_ and _dyz_. The two last options works only for _sp_ orbitals of the sample, while the first three are working with both _sp_ and _spd_ orbitals of the sample.
 
-_s_ tip-atom orbital works almost as _Tersoff-Hamann_ theory (PRL 50, 1998 (1983) ) -- it goes beyond this theory, since it takes into account interference effects (as e.g. in ACS Nano 9 (9), pp 9180–9187 (2015) ).
+_s_ tip-atom orbital works almost as _Tersoff-Hamann_ theory (PRL 50, 1998 (1983)(https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.50.1998) ) -- it goes beyond this theory, since it takes into account interference effects (as e.g. in [ACS Nano 9 (9), pp 9180–9187 (2015)](https://pubs.acs.org/doi/abs/10.1021/acsnano.5b03690) ).
 
-We do not calculate the current for any DFT calculated tip-model. We rather opt for calculations with different tip-atom orbitals and comparison with experiment. For calculations with CO-tip which can be anything between _s_ and _pxy_ tip-atom orbital, depending on sample-bias, tip-base element and structure (from PRL 107, 086101 (2011) -- 50/50 _s/pxy_ -- to PRB 95, 045407 (2017) -- 100% _pxy_ tip) you can try some options like `'spxy'` (50/50), `'CO'` (13/87 -- PRL 119, 166001 (2017) ), `'10spxy'` (10/90), `'5spxy'` (5/95), __but__ better is to calculate _s_ and _pxy_ in two separated runs and save it as __npy__ or __xsf__. Then you can use __SUM_Orb_Contrib.py__ script to print you any configurations between _s_ and _pxy_ tip-atom orbitals. This is possible, since contributions from different tip-atom orbitals can be simply summed-up. 
+We do not calculate the current for any DFT calculated tip-model. We rather opt for calculations with different tip-atom orbitals and comparison with experiment. For calculations with CO-tip which can be anything between _s_ and _pxy_ tip-atom orbital, depending on sample-bias, tip-base element and structure (from [PRL 107, 086101 (2011)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.107.086101) -- 50/50 _s/pxy_ -- to [PRB 95, 045407 (2017)](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.95.045407) -- 100% _pxy_ tip) you can try some options like `'spxy'` (50/50), `'CO'` (13/87 -- [PRL 119, 166001 (2017)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001) ), `'10spxy'` (10/90), `'5spxy'` (5/95), __but__ better is to calculate _s_ and _pxy_ in two separated runs and save it as __npy__ or __xsf__. Then you can use __SUM_Orb_Contrib.py__ script to print you any configurations between _s_ and _pxy_ tip-atom orbitals. This is possible, since contributions from different tip-atom orbitals can be simply summed-up. 
 
 All the `'fixed'` scans are _constant-height_ scans. Those should be done ~ 4 - 6 Å above the highest atom of the sample. To run a single-height scan use: [zmin, zmax>zmax+dz, dz]. For the _constant-current_ scans there is no inner procedure. You can try to run scan for at least 2 Å heights with dz between 0.1 and 0.2, save it as __xsf__ and plot it in [VESTA](http://jp-minerals.org/vesta/en/) or some similar software. __But__ before you do this try to run a single _constant-height_ scan if your simulations are similar to the experiment. Unless there is some crazy behavior with contrast reverse depending on height, there is no probable way that _constant-current_ simulation would differ a lot from the _constant-height_ one. Also, since __I__ or __dIdV__ ~ _Exp(-beta z)_ you can try to plot the images in a log-scale (Not programmed in __PPSTM_simple.py__, you can use WSXM for that) to emulate the _constant-current_ scan. 
 
@@ -146,12 +146,12 @@ Following interface should appear:
 
 ### EXAMPLE
 
-In the PPSTM/tests/ directory you can find folders with testing data e.g.`4N-coronene`.
+In the `PPSTM/tests/` directory you can find folders with testing data e.g.`4N-coronene`.
 Inside the test folder you will find the already saved GUI options for this test: _4nCoroneneOpt.txt_
 
 - Now, having GUI in front of you, click `Load options`, go to the test's directory and choose _.txt_ file with options. Everything is pre-set and should run without bugs
 
-- After loading the options, click `Import` button. Wait for the terminal to say _energies prepared, coeffecients read_
+- After loading the options, click `Import` button. Wait for the terminal to say _energies prepared, coefficients read_
 
 - Now click `Run`
 
