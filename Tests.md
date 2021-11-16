@@ -7,6 +7,7 @@
  - [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Tests#example-test-outputs)
      - [HOMO scans](https://github.com/Probe-Particle/PPSTM/wiki/Tests#scans-at-the-energy-of-homo)
      - [LUMO scans](https://github.com/Probe-Particle/PPSTM/wiki/Tests#scans-at-the-energy-of-lumo)
+
 [Si_7x7](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si_7x7)
  - [7×7 model](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si-111-77-model)
  - [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Tests#parameters-for-stm-simulations)
@@ -14,10 +15,15 @@
     - [dIdV](https://github.com/Probe-Particle/PPSTM/wiki/Tests#didv)
     - [STM](https://github.com/Probe-Particle/PPSTM/wiki/Tests#standart-stm)
     - [flat STM](https://github.com/Probe-Particle/PPSTM/wiki/TEST#flat-stm)
+
 [CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Tests#cupc)
  - [CuPc model](https://github.com/Probe-Particle/PPSTM/wiki/Tests#cupc-model)
  - [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Tests#parameters-for-didv-simulations)
  - [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Tests#output-of-the-test-1)
+
+[FePc_Au]()
+ - [FePc/Au(111) model]()
+ - [output]()
 
 # 4N-coronene
 
@@ -87,3 +93,15 @@ Simulations were proceed _s_,_p_ and _d_ valence electrons on the sample and _s_
 ## Output of the test
 
  ![](IMG/didv-cupc_spin-polerized_height_001a.png)
+
+# FePc_Au
+
+## FePc/Au(111)
+
+Created with **FHI-AIMS** hybrid functional B3LYP XC-functional on 1 Au layer. This test is an example, how the PP-IETS simulations can be done.
+
+**!!! BEWARE: This is not exactly the same results as in PRL 119, 166001 (2017), since there was used electrostatics for the PP-AFM precalculations !!!**
+
+## Example: `All_0.0_Fermi_none_0.06.png`
+
+ ![](IMG/all_0.0_fermi_none_006.png?400)
