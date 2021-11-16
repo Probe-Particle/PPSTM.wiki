@@ -59,7 +59,7 @@ How to create the input files for the **STM** part of the _Probe Particle_ is wr
 
 This is also true for calculations with the 'fixed tip'.
 
-For additional pre-calculation for the 'flexible tip' simulation and on the best strategy for the simulations, look [here](https://github.com/Probe-Particle/PPSTM/wiki/Prepare-for-the-flexible-tip-simulations).
+For additional pre-calculation for the 'flexible tip' simulation and on the best strategy for the simulations, look [here](https://github.com/Probe-Particle/PPSTM/wiki/Prepare-for-the-flexible-tip-simulations). There is also a need to download and link the **PP-AFM code**, that can be simply done by running `./install_PPAFM.sh` in the _root_ directory of **PP-STM**.
 
 ## PPSTM_simple.py
 
@@ -93,13 +93,13 @@ Various Periodic Boundary Conditions (PBC) can be used, but beware:
 
 _i)_ the script cannot use multiple _k-points_ (it can read only _Gamma_ _k_-point data), therefore that used supercell has to be big enough so the _Gamma_ point will describe the electronic state of your sample properly.
 
-_ii)_ The script do not fold the scanning points into the original cell, therefore you can (sometimes) find the `' ends '` of your geometry with `' boundary effects '` taking place there. If electronic structure is right (!), those effect cannot penetrate inside into the inner part of the original super cell, but they affect couple of Å nearby the end of geometry.  
+_ii)_ The script do not fold the scanning points into the original cell, therefore you can (sometimes) find the 'ends' of your geometry with 'boundary effects' taking place there. If electronic structure is right (!), those effect cannot penetrate inside into the inner part of the original super cell, but they affect couple of Å nearby the end of geometry.  
 
 _iii)_ If electronic structure is OK you can: a) enlarge the amount of multiplied cells and use the inner part only (possible with the PPSTM_simply.py script). Or b) come up with procedure that will fold the positions into the original supercell (not written yet, one of the TODO goals).
 
 ### Meaning of sample orbitals:
 
-Orbitals of the sample are not directly connected with used _LCAO basis-set_ of your DFT calculations. Even though you can use very big basis set for any element, the __PPSTM code__ uses only _valence_ orbitals. Therefore you can use only _sp_ sample orbitals, if your top-most atoms (those which are contributing to the current) are up to 3rd period of elements (even though i.e. you are using _spd_ basis-set orbitals in __Fireball__.) Since _d_ orbitals of the sample decays to the vacuum faster, than _sp_ orbitals, they are `' dampened '` using constant rescaling of 0.2. (The factor is taken from comparison of _FHI-AIMS_ _s_ and _d_ orbitals  in the far away. The rescaling is not ideal, but different DFT codes uses different decays for various elements, therefore we found no other simple general rule within philosophy of this code.) Usage of _sp_ orbitals is 2x faster than _spd_ and more tip-atom orbitals are programmed. You can also investigate the difference between _sp_ and _spd_ via comparing tip_orb =  `' s '`  dIdV scans for a single height in your calculations.
+Orbitals of the sample are not directly connected with used _LCAO basis-set_ of your DFT calculations. Even though you can use very big basis set for any element, the __PPSTM code__ uses only _valence_ orbitals. Therefore you can use only _sp_ sample orbitals, if your top-most atoms (those which are contributing to the current) are up to 3rd period of elements (even though i.e. you are using _spd_ basis-set orbitals in __Fireball__.) Since _d_ orbitals of the sample decays to the vacuum faster, than _sp_ orbitals, they are 'dampened' using constant rescaling of 0.2. (The factor is taken from comparison of _FHI-AIMS_ _s_ and _d_ orbitals  in the far away. The rescaling is not ideal, but different DFT codes uses different decays for various elements, therefore we found no other simple general rule within philosophy of this code.) Usage of _sp_ orbitals is 2x faster than _spd_ and more tip-atom orbitals are programmed. You can also investigate the difference between _sp_ and _spd_ via comparing tip_orb =  ` s'`  dIdV scans for a single height in your calculations.
 
 ### Advanced features:
 
@@ -294,6 +294,24 @@ __Functions inside guiMethods.py:__
 - `imported()` ~ code inside this function runs when you click import button
 
 - `newPPSTM_simple()` ~ this corresponds to button Run and it calculates the main results
+
+## Scripting and Development:
+
+Except for the 'closed' [**PPSTM_simple.py** script](https://github.com/Probe-Particle/PPSTM/wiki#ppstm_simplepy) and [**GUI**](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code), there is always a possibility for your own scripting. (But beware of necessary debugging):
+ - You can look into a [Si 7x7 example script](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_Si_7x7.py) to see how to calculated _STM_ and _dI/dV_ images with 'fixed tip'
+ - An example how to run 'flexible tip' simulations with whole PP-AFM pre-calculations and the PP-STM calculations is in [_tests/4N-coronene/run_test.sh_](https://github.com/Probe-Particle/PPSTM/blob/master/tests/4N-coronene/run_test.sh). The script how to calculate the PP-dI/dV is in [_dIdV_test_4N-coronene.py_](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_4N-coronene.py) and [_dIdV_test_4N-coronene.py_cp2k_](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_4N-coronene_cp2k.py) . For this kind of calculations a linking with PP-AFM code needs to be done: To read the positions of the relaxing PP the 'pyProbeParticle.GridUtils' are important. PP-AFM linking is also needed once you want to plot df together with STM.
+ - To understand the input parameters of inner dIdV and STM calculating procedure, look [here]() [[input parameters]].
+ - To understand how the input files (from DFT codes) are read, look [here]() [[reading procedures]].
+
+## Examples and Tests :
+
+ - Example of STM with rigid tip Si (111) 7×7 reconstruction: [[Si_7x7]]
+
+ - Example of dI/dV scans above spin-polarized CuPc molecule with rigid tip: [[CuPc]]
+ 
+ - Example of PPSTM simulations with flexible CO tip: [[4N-coronene]]
+
+ - Example of PP-IETS simulation with flexible CO tip: [[FePc_Au]]
 
 ## TODO :
 _(but I will probably not have time to do it any time soon. Please send me a message if something would be interesting for you, I can try to speed it up.)_
