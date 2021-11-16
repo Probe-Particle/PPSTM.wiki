@@ -1,11 +1,11 @@
 # On this page:
 
-- [7×7 model]
-- [parameters]
-- [outputs]
-    - [dIdV]
-    - [STM]
-    - [flat STM]
+- [7×7 model](https://github.com/Probe-Particle/PPSTM/wiki/Si_7x7#si-111-77-model)
+- [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Si_7x7#parameters-for-stm-simulations)
+- [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Si_7x7#output-of-the-test)
+    - [dIdV](https://github.com/Probe-Particle/PPSTM/wiki/Si_7x7#didv)
+    - [STM](https://github.com/Probe-Particle/PPSTM/wiki/Si_7x7#standart-stm)
+    - [flat STM](https://github.com/Probe-Particle/PPSTM/wiki/Si_7x7#flat-stm)
 
 # Si (111) 7×7 model
 
@@ -24,7 +24,7 @@ Three types of simulations were performed - dI/dV simulation, standard STM (when
 
 ## Standart STM:
 
- ![](IMG/stm_7x7.png|)
+ ![](IMG/stm_7x7.png)
 
 ## Flat STM:
 
