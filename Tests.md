@@ -1,12 +1,19 @@
 # On this page:
 
-[Si_7x7]
+
+
+[Si_7x7](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si_7x7)
  - [7×7 model](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si-111-77-model)
  - [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Tests#parameters-for-stm-simulations)
  - [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Tests#output-of-the-test)
     - [dIdV](https://github.com/Probe-Particle/PPSTM/wiki/Tests#didv)
     - [STM](https://github.com/Probe-Particle/PPSTM/wiki/Tests#standart-stm)
     - [flat STM](https://github.com/Probe-Particle/PPSTM/wiki/TEST#flat-stm)
+
+[CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si_7x7)
+ - [CuPc model](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si-111-77-model)
+ - [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Tests#parameters-for-stm-simulations)
+ - [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Tests#output-of-the-test)
 
 # Si_7x7
 
@@ -32,3 +39,17 @@ Three types of simulations were performed - dI/dV simulation, standard STM (when
 ### Flat STM:
 
 ![](IMG/stm_flat_7x7.png)
+
+# CuPc
+
+## CuPc model
+
+Calculated with **FHI-AIMS**, PBE+U functional. Cu 3d orbitals had: U = 7eV. `control.in` and `geometry.in` files for the **FHI-AIMS** run are in the directory. 
+
+## Parameters for dI/dV simulations
+
+Simulations were proceed _s_,_p_ and _d_ valence electrons on the sample and _s_ orbital on the last atom of the rigid tip apex. The showed image is a dI/dV scan constant height scans taken 1Â above the molecule.
+
+## Output of the test
+
+ ![](didv-cupc_spin-polerized_height_001a.png)
