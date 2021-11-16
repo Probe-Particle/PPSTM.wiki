@@ -13,3 +13,11 @@
 [Reading parameters](https://github.com/Probe-Particle/PPSTM/wiki/Reading-parameters)
 
 [Running parameters](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters)
+
+[Tests - 4N-coronene](https://github.com/Probe-Particle/PPSTM/wiki/Tests#4n-coronene)
+
+[Tests - Si_7x7](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si-111-77-model)
+
+[Tests - CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Tests#cupc)
+
+[Tests - FePc_Au](https://github.com/Probe-Particle/PPSTM/wiki/Tests#fepc_au)
