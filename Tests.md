@@ -10,10 +10,10 @@
     - [STM](https://github.com/Probe-Particle/PPSTM/wiki/Tests#standart-stm)
     - [flat STM](https://github.com/Probe-Particle/PPSTM/wiki/TEST#flat-stm)
 
-[CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si_7x7)
- - [CuPc model](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si-111-77-model)
- - [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Tests#parameters-for-stm-simulations)
- - [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Tests#output-of-the-test)
+[CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Tests#cupc)
+ - [CuPc model](https://github.com/Probe-Particle/PPSTM/wiki/Tests#cupc-model)
+ - [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Tests#parameters-for-didv-simulations)
+ - [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Tests#output-of-the-test-1)
 
 # Si_7x7
 
@@ -52,4 +52,4 @@ Simulations were proceed _s_,_p_ and _d_ valence electrons on the sample and _s_
 
 ## Output of the test
 
- ![](didv-cupc_spin-polerized_height_001a.png)
+ ![](IMG/didv-cupc_spin-polerized_height_001a.png)
