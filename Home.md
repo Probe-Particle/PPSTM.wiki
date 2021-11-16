@@ -170,7 +170,7 @@ Give requiered input parameters. All the fields in this section are necessary.
 
   - `spin` ~ none for spin-polarized calculations; up, down or both for spin-polarized calculations
 
-  - `pbc` ~ Affects boundary condition. The code is non-periodic from the nature of its design: PBC False means `nPBC 0 0 0`; PBC True means read nPBC parameter
+  - `pbc` ~ Affects boundary condition. The code is non-periodic from the nature of its design: `00` - calculates current from the original cell only - can be used for a single molecule, or if we want small part of big system; `11` calculated the nature from _3x3_ super-cell centred around the original cell; `22` calculated the nature from _3x3_ super-cell centred around the original cell - needed if the original cell is very small and we want to calculate big image.
 
   - `lvs` ~ 2D lattice vectors, works as 2D array or a file e.g. _input.lvs_
 
