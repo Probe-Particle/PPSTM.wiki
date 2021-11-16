@@ -1,10 +1,10 @@
 # Functions covered:
 
 - [dIdV](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#didv-no-tilting-of-orbitals)
-- [dIdV_tilt]()
-- [STM]() (use MSTM instead)
+- [dIdV_tilt](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#didv-with-tilting-orbitals-as-pp-relaxes)
+- [STM](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#stm-no-tilting-of-orbitals-) (use MSTM instead)
 - [MSTM](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#mstm-no-tilting-orbitals)
-- [IETS_complex]()
+- [IETS_complex](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#iets-no-tilting-of-orbitals)
 
 # dI/dV (no tilting of orbitals)
 
@@ -14,7 +14,7 @@
 
 **WF** # the Work-function (normally ~5 eV gives reasonable results).
 
-**eta** # Width of the Lorentzian function for energy smearing deppending on system it can reach various values: for single molecular orbital very low number -- 1e-6 eV; For standard slabs -- 0.05-0.1 eV; For low layered or small slabs -- 0.3-0.5 eV.
+**eta** # Width of the Lorentzian function for energy smearing depending on system it can reach various values: for single molecular orbital very low number -- 1e-6 eV; For standard slabs -- 0.05-0.1 eV; For low layered or small slabs -- 0.3-0.5 eV.
 	
 **eig** # eigenenergies of sample states (=molecular orbitals) (given by 1st output of 3 of the reading procedure).
 
