@@ -21,9 +21,9 @@
  - [parameters](https://github.com/Probe-Particle/PPSTM/wiki/Tests#parameters-for-didv-simulations)
  - [outputs](https://github.com/Probe-Particle/PPSTM/wiki/Tests#output-of-the-test-1)
 
-[FePc_Au]()
- - [FePc/Au(111) model]()
- - [output]()
+[FePc_Au](https://github.com/Probe-Particle/PPSTM/wiki/Tests#fepc_au)
+ - [FePc/Au(111) model](https://github.com/Probe-Particle/PPSTM/wiki/Tests#fepcau111)
+ - [output](https://github.com/Probe-Particle/PPSTM/wiki/Tests#example-all_00_fermi_none_006png)
 
 # 4N-coronene
 
