@@ -4,6 +4,8 @@
 
 [MAIN - GUI](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code)
 
+[MAIN - advanced, tests and contacts](https://github.com/Probe-Particle/PPSTM/wiki#scripting-and-development)
+
 [Creating Inputs](https://github.com/Probe-Particle/PPSTM/wiki/Creating-Inputs)
 
 [Prepare for Flexible Tip Simulations](https://github.com/Probe-Particle/PPSTM/wiki/Prepare-for-the-flexible-tip-simulations)
