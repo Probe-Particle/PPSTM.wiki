@@ -33,7 +33,7 @@ GUI for more user friendly experience:
 
 ## Developers:
 
-Mainly developed at: [Nanosurf Group, Institute of Physics of the Czech Academy of Sciences, Czech Republic](https://nanosurf.fzu.cz) and [SIN group, Aalto University, Finland](https://www.aalto.fi/en/department-of-applied-physics/surfaces-and-interfaces-at-the-nanoscale-sin); with help from: [Nanotech@surface Laboratory, EMPA, Switzerland](https://www.empa.ch/web/s205).
+Mainly developed at: [Nanosurf Group, Institute of Physics of the Czech Academy of Sciences, Czech Republic](https://nanosurf.fzu.cz) and [SIN group, Aalto University, Finland](https://www.aalto.fi/en/department-of-applied-physics/surfaces-and-interfaces-at-the-nanoscale-sin); with help from: [Nanotech@surface Laboratory, EMPA, Switzerland](https://www.empa.ch/web/s205). [Contacts](https://github.com/Probe-Particle/PPSTM/wiki#contact) 
 
 ## Literature:
 
