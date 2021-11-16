@@ -25,6 +25,8 @@
    - [Plotting Part](https://github.com/Probe-Particle/PPSTM/wiki#plotting-part)
    - [Relaxed Scan](https://github.com/Probe-Particle/PPSTM/wiki#relaxed-scan)
    - [Advanced Options](https://github.com/Probe-Particle/PPSTM/wiki#advanced-options)
+ - [Scripting and Development](https://github.com/Probe-Particle/PPSTM/wiki#scripting-and-development)
+ - [Examples and Tests](https://github.com/Probe-Particle/PPSTM/wiki#examples-and-tests-)
  - [TODO](https://github.com/Probe-Particle/PPSTM/wiki#todo-)
  - [Contact](https://github.com/Probe-Particle/PPSTM/wiki#contact)
 
