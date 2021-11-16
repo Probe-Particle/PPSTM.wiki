@@ -1,3 +1,11 @@
+# Functions covered:
+
+- [dIdV](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#didv-no-tilting-of-orbitals)
+- [dIdV_tilt]()
+- [STM]() (use MSTM instead)
+- [MSTM](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#mstm-no-tilting-orbitals)
+- [IETS_complex]()
+
 # dI/dV (no tilting of orbitals)
 
 **`dIdV( V, WF, eta ,eig, R, Rat, coes, orbs='sp', s=0.0, px =0.0, py=0.0, pz=0.0, dxz=0.0, dyz=0.0, dz2=0.0)`**
@@ -56,7 +64,7 @@
 
 **`STM( V, nV, WF, eta ,eig, R, Rat, coes, orbs='sp', s=0.0, px =0.0, py=0.0, pz=0.0, dxz=0.0, dyz=0.0, dz2=0.0, WF_decay=1.0)`**
 
-**note:** _RATHER USE [MSTM](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#mstm-no-tilting-of-orbitals) INSTEAD - it calculates all the dI/dV and STM images from 0 to given Voltage for the same computational cost._ 
+**note:** _RATHER USE [MSTM](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#mstm-no-tilting-orbitals) INSTEAD - it calculates all the dI/dV and STM images from 0 to given Voltage for the same computational cost._ 
 
 **note:** everything the same as [dI/dV](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters#didv-no-tilting-of-orbitals) except for:
 
