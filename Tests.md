@@ -100,7 +100,7 @@ Simulations were proceed _s_,_p_ and _d_ valence electrons on the sample and _s_
 
 Created with **FHI-AIMS** hybrid functional B3LYP XC-functional on 1 Au layer. This test is an example, how the PP-IETS simulations can be done.
 
-**!!! BEWARE: This is not exactly the same results as in PRL 119, 166001 (2017), since there was used electrostatics for the PP-AFM precalculations !!!**
+**!!! BEWARE: This is not exactly the same results as in PRL 119, 166001 (2017), since there was used electrostatics for the PP-AFM precalculations and there was a CHANGE in the code, causing 4-times lower signal from Fe _dz2_ orbital, which suppress the bright Fe signal !!!**
 
 ## Example: `All_0.0_Fermi_none_0.06.png`
 
