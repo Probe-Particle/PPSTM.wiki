@@ -56,7 +56,7 @@ How to create the input files for the **STM** part of the _Probe Particle_ is wr
 
 This is also true for calculations with the 'fixed tip'.
 
-For the runs with 'flexible tip apices' and for storing in _xsf_ and _npy_ format it is important to have linked PP-AFM code as **PPAFM** symbolic link in your **PPSTM** directory and **pyProbeParticle** , too. You can easily do it by running: _install_PPAFM.sh_ .
+For the runs with 'flexible tip apices' and for storing in _xsf_ and _npy_ format you must have PPAFM(>=0.2.0a3) installed. You can easily do it by running: `pip install ppafm>=0.2.0a3`.
 
 For additional pre-calculation for the 'flexible tip' simulation and on the best strategy for the simulations, look [here](https://github.com/Probe-Particle/PPSTM/wiki/Prepare-for-the-flexible-tip-simulations).
 
@@ -277,12 +277,7 @@ In order to save your chosen parameters (from both input part and running option
 
 ### RELAXED SCAN
 
-In order to run relaxed scan you need to install PPAFM code.
-Make sure you are in PPSTM directory and run:
-
-`> ./install_PPAFM.sh`
-
-If you needed before to change the compiler inside Makefile, you need to do it again inside PPAFM directory. Again, in `PPAFM/cpp/Makefile`, change `g++` to `g++-9/g++-10`, depending on your installed compiler.
+In order to run relaxed scan you need to have installed PPAFM code with `pip install ppafm>=0.2.0a3`.
 
 ### ADVANCED OPTIONS
 
@@ -298,7 +293,7 @@ __Functions inside guiMethods.py:__
 
 Except for the 'closed' [**PPSTM_simple.py** script](https://github.com/Probe-Particle/PPSTM/wiki#ppstm_simplepy) and [**GUI**](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code), there is always a possibility for your own scripting. (But beware of necessary debugging):
  - You can look into a [Si 7x7 example script](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_Si_7x7.py) to see how to calculated _STM_ and _dI/dV_ images with 'fixed tip'
- - An example how to run 'flexible tip' simulations with whole PP-AFM pre-calculations and the PP-STM calculations is in [_tests/4N-coronene/run_test.sh_](https://github.com/Probe-Particle/PPSTM/blob/master/tests/4N-coronene/run_test.sh). The script how to calculate the PP-dI/dV is in [_dIdV_test_4N-coronene.py_](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_4N-coronene.py) and [_dIdV_test_4N-coronene.py_cp2k_](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_4N-coronene_cp2k.py) . For this kind of calculations a linking with PP-AFM code needs to be done: To read the positions of the relaxing PP the 'pyProbeParticle.GridUtils' are important. PP-AFM linking is also needed once you want to plot df together with STM.
+ - An example how to run 'flexible tip' simulations with whole PP-AFM pre-calculations and the PP-STM calculations is in [_tests/4N-coronene/run_test.sh_](https://github.com/Probe-Particle/PPSTM/blob/master/tests/4N-coronene/run_test.sh). The script how to calculate the PP-dI/dV is in [_dIdV_test_4N-coronene.py_](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_4N-coronene.py) and [_dIdV_test_4N-coronene.py_cp2k_](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_4N-coronene_cp2k.py) . For this kind of calculations a linking with PP-AFM code needs to be done: To read the positions of the relaxing PP the 'ppafm.io' are important. PP-AFM linking is also needed once you want to plot df together with STM.
  - To understand the input parameters of inner dIdV and STM calculating procedure, look into [input parameters of the running procedures](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters).
  - To understand how the input files (from DFT codes) are read, look into [reading parameters](https://github.com/Probe-Particle/PPSTM/wiki/Reading-parameters). 
 
