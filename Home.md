@@ -146,10 +146,10 @@ Following interface should appear:
 
 ### EXAMPLE
 
-In the `PPSTM/tests/` directory you can find folders with testing data e.g.`4N-coronene`.
-Inside the test folder you will find the already saved GUI options for this test: _4nCoroneneOpt.txt_
+In the `PPSTM/examples/` directory you can find folders with examples data e.g.`4N-coronene`.
+Inside the examples' folder you will find the already saved GUI options for this example: _4nCoroneneOpt.txt_
 
-- Now, having GUI in front of you, click `Load options`, go to the test's directory and choose _.txt_ file with options. Everything is pre-set and should run without bugs
+- Now, having GUI in front of you, click `Load options`, go to the examples' directory and choose _.txt_ file with options. Everything is pre-set and should run without bugs
 
 - After loading the options, click `Import` button. Wait for the terminal to say _energies prepared, coefficients read_
 
@@ -292,20 +292,20 @@ __Functions inside guiMethods.py:__
 ## Scripting and Development:
 
 Except for the 'closed' [**PPSTM_simple.py** script](https://github.com/Probe-Particle/PPSTM/wiki#ppstm_simplepy) and [**GUI**](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code), there is always a possibility for your own scripting. (But beware of necessary debugging):
- - You can look into a [Si 7x7 example script](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_Si_7x7.py) to see how to calculated _STM_ and _dI/dV_ images with 'fixed tip'
- - An example how to run 'flexible tip' simulations with whole PP-AFM pre-calculations and the PP-STM calculations is in [_tests/4N-coronene/run_test.sh_](https://github.com/Probe-Particle/PPSTM/blob/master/tests/4N-coronene/run_test.sh). The script how to calculate the PP-dI/dV is in [_dIdV_test_4N-coronene.py_](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_4N-coronene.py) and [_dIdV_test_4N-coronene.py_cp2k_](https://github.com/Probe-Particle/PPSTM/blob/master/dIdV_test_4N-coronene_cp2k.py) . For this kind of calculations a linking with PP-AFM code needs to be done: To read the positions of the relaxing PP the 'ppafm.io' are important. PP-AFM linking is also needed once you want to plot df together with STM.
+ - You can look into a [Si 7x7 example script](https://github.com/Probe-Particle/PPSTM/blob/master/examples/Si_7x7/dIdV_test_Si_7x7.py) to see how to calculated _STM_ and _dI/dV_ images with 'fixed tip'
+ - An example how to run 'flexible tip' simulations with whole PP-AFM pre-calculations and the PP-STM calculations is in [examples/4N-coronene/run_test.sh_](https://github.com/Probe-Particle/PPSTM/blob/master/examples/4N-coronene/run_test.sh). The script how to calculate the PP-dI/dV is in [_dIdV_test_4N-coronene.py_](https://github.com/Probe-Particle/PPSTM/blob/master/examples/4N-coronene/dIdV_test_4N-coronene.py) and [_dIdV_test_4N-coronene.py_cp2k_](https://github.com/Probe-Particle/PPSTM/blob/master/examples/4N-coronene/dIdV_test_4N-coronene_cp2k.py) . For this kind of calculations a linking with PP-AFM code needs to be done: To read the positions of the relaxing PP the 'ppafm.io' are important. PP-AFM linking is also needed once you want to plot df together with STM.
  - To understand the input parameters of inner dIdV and STM calculating procedure, look into [input parameters of the running procedures](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters).
  - To understand how the input files (from DFT codes) are read, look into [reading parameters](https://github.com/Probe-Particle/PPSTM/wiki/Reading-parameters). 
 
-## Examples and Tests :
+## Examples:
 
- - Example of STM with rigid tip Si (111) 7×7 reconstruction: [Si_7x7](https://github.com/Probe-Particle/PPSTM/wiki/Tests#si-111-77-model)
+ - Example of STM with rigid tip Si (111) 7×7 reconstruction: [Si_7x7](https://github.com/Probe-Particle/PPSTM/wiki/Examples#si-111-77-model)
 
- - Example of dI/dV scans above spin-polarized CuPc molecule with rigid tip: [CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Tests#cupc)
+ - Example of dI/dV scans above spin-polarized CuPc molecule with rigid tip: [CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Examples#cupc)
  
- - Example of PPSTM simulations with flexible CO tip: [4N-coronene](https://github.com/Probe-Particle/PPSTM/wiki/Tests#4n-coronene)
+ - Example of PPSTM simulations with flexible CO tip: [4N-coronene](https://github.com/Probe-Particle/PPSTM/wiki/Examples#4n-coronene)
 
- - Example of PP-IETS simulation with flexible CO tip: [FePc_Au](https://github.com/Probe-Particle/PPSTM/wiki/Tests#fepc_au)
+ - Example of PP-IETS simulation with flexible CO tip: [FePc_Au](https://github.com/Probe-Particle/PPSTM/wiki/Examples#fepc_au)
 
 ## TODO :
 _(but I will probably not have time to do it any time soon. Please send me a message if something would be interesting for you, I can try to speed it up.)_
