@@ -297,7 +297,7 @@ Except for the 'closed' [**PPSTM_simple.py** script](https://github.com/Probe-Pa
  - To understand the input parameters of inner dIdV and STM calculating procedure, look into [input parameters of the running procedures](https://github.com/Probe-Particle/PPSTM/wiki/Running-parameters).
  - To understand how the input files (from DFT codes) are read, look into [reading parameters](https://github.com/Probe-Particle/PPSTM/wiki/Reading-parameters). 
 
-## Examples:
+## Usage examples:
 
  - Example of STM with rigid tip Si (111) 7×7 reconstruction: [Si_7x7](https://github.com/Probe-Particle/PPSTM/wiki/Examples#si-111-77-model)
 
