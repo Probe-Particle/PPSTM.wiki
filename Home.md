@@ -24,7 +24,7 @@ Makefile is in **cpp/** folder.
 GUI for more user friendly experience:
 - In order to run the interface, clone the repository using:
 `> git clone https://github.com/Probe-Particle/PPSTM.git`
-- And follow the instructions from the full descrtipion of [GUI](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code)
+- And follow the instructions from the full description of [GUI](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code)
 
 ### Software requirements
 
