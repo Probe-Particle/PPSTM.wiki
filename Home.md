@@ -301,11 +301,11 @@ Except for the 'closed' [**PPSTM_simple.py** script](https://github.com/Probe-Pa
 
  - Example of STM with rigid tip Si (111) 7×7 reconstruction: [Si_7x7](https://github.com/Probe-Particle/PPSTM/wiki/Examples#si-111-77-model)
 
- - Example of dI/dV scans above a spin-polarized CuPc molecule with a rigid tip: [CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Examples#cupc)
+ - Example of dI/dV scans above a spin-polarized CuPc molecule with a rigid tip: [CuPc](https://github.com/Probe-Particle/PPSTM/wiki/Usage-Examples#cupc)
  
- - Example of PPSTM simulations with flexible CO tip: [4N-coronene](https://github.com/Probe-Particle/PPSTM/wiki/Examples#4n-coronene)
+ - Example of PPSTM simulations with flexible CO tip: [4N-coronene](https://github.com/Probe-Particle/PPSTM/wiki/Usage-Examples#4n-coronene)
 
- - Example of PP-IETS simulation with flexible CO tip: [FePc_Au](https://github.com/Probe-Particle/PPSTM/wiki/Examples#fepc_au)
+ - Example of PP-IETS simulation with flexible CO tip: [FePc_Au](https://github.com/Probe-Particle/PPSTM/wiki/Usage-Examples#fepc_au)
 
 ## TODO :
 _(but I will probably not have time to do it any time soon. Please send me a message if something would be interesting for you, I can try to speed it up.)_
