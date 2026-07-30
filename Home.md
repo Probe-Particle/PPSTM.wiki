@@ -6,30 +6,12 @@
 
 A Python3/C++ software package for simulating a couple of **Scanning Tunnelling Microscopy - STM** techniques based on results of electronic-structure computations (**Density Functional Theory - DFT**) using _local basis set_ (_LCAO_). _New users_ should have some experience with **DFT** computations and some overview of **STM** (e.g. 2nd chapter [here](https://dspace.cuni.cz/bitstream/handle/20.500.11956/94029/IPTX_2013_1_11320_0_423251_0_142561.pdf?sequence=1&isAllowed=y))
 
-## Compilation:
+## Compilation and Installation:
 
-Written in Python 3 (operating language)/C++ (heavy machinery, via C_types) or optionally Python/OpenCL for running on a graphics card. The latter option works only for one example and is under (sleeping) development.
-
-2 OS compilations working and tested:
-- Linux -- compilation should work automatically with usage of _g++_ compiler
-- MAC   -- OS set automatically, _g++-9_ set as default; adapt your makefile in **cpp/** folder and/or your (MCC) compiler using [this](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users).
-- Windows not tested, please [contact](https://github.com/Probe-Particle/PPSTM/wiki#contact) us, if you run into problems.
-
-Serial or OpenMP parallelisation:
-- Decided automatically depending on the system `OMP_NUM_THREADS` variable -- if it is _1_, or _not set_, then serial ; otherwise OpenMP.
-- Code is compiled each time it is run,   
-
-Makefile is in the **cpp/** folder.
-
-GUI for a more user-friendly experience:
-- To run the interface, clone the repository using:
-`> git clone https://github.com/Probe-Particle/PPSTM.git`
-- And follow the instructions from the full description of [GUI](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code)
-
-### Software requirements
-
-- `Python 3.7` with following packages:`Numpy`, `matplotlib` and `PyQt5`(for GUI)
-- `GCC 9.3` or higher, alternatively `clang 10.0` or higher. BEWARE of problems with **MAC** default _gcc_ compiler - look [here](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users) for possible solutions.
+Look at a dedicated wikipage for details of installation: [installation wiki](https://github.com/Probe-Particle/PPSTM/wiki/Installation)
+ 
+## GUI for a more user-friendly experience:
+And follow the instructions from the full description of [GUI](https://github.com/Probe-Particle/PPSTM/wiki#GUI-for-PPSTM-code)
 
 ## Developers:
 
