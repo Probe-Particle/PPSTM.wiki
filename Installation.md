@@ -40,4 +40,10 @@ Choose the environment that best fits your needs:
    python -m ipykernel install --user --name=ppstm-mac
    ```
 
-*Note: macOS support has not working OCL at this very moment.*
+# Windows:
+
+- Windows not tested, please [contact](https://github.com/Probe-Particle/PPSTM/wiki#contact) us, if you run into problems
+
+# Serial or OpenMP parallelisation:
+- Decided automatically depending on the system `OMP_NUM_THREADS` variable -- if it is _1_, or _not set_, then serial ; otherwise OpenMP.
+- Code is compiled each time it is run,  
