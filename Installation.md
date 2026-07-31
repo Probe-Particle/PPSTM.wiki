@@ -2,6 +2,8 @@
 Tested on Linux local machines and computational clusters and MAC.
 Ensure you have [Conda](https://conda.io) installed.
 
+**Important note on C++ compilation [here]()**
+
 # Linux
 
 Choose the environment that best fits your needs:
@@ -47,3 +49,10 @@ Choose the environment that best fits your needs:
 # Serial or OpenMP parallelisation:
 - Decided automatically depending on the system `OMP_NUM_THREADS` variable -- if it is _1_, or _not set_, then serial ; otherwise OpenMP.
 - Code is compiled each time it is run,  
+
+# C++ compilation:
+Compiled C++ libraries are necessary for running many parts of the code. They should be compiled automatically, if they are not compiled beforehand. If you want to do **development** on the C++, consider:
+```
+set PPSTM_RECOMPILE=1
+```
+So they are compiled automatically anytime the code is run.
