@@ -2,7 +2,7 @@
 Tested on Linux local machines and computational clusters and MAC.
 Ensure you have [Conda](https://conda.io) installed.
 
-**Important note on C++ compilation [here]()**
+**Important note on C++ compilation [here](https://github.com/Probe-Particle/PPSTM/wiki/Installation#c-compilation)**
 
 # Linux
 
