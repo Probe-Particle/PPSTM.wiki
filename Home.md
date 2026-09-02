@@ -263,9 +263,9 @@ To run a relaxed scan, you need to have installed the PPAFM code with `pip insta
 
 ### ADVANCED OPTIONS
 
-If you need to change other parameters, you can inspect them inside pyPPSTM/guiMethods.py
+If you need to change other parameters, you can inspect them inside ppstm/GUI.py
 
-__Functions inside guiMethods.py:__
+__Functions inside GUI.py:__
 
 - `imported()` ~ code inside this function runs when you click the import button
 
